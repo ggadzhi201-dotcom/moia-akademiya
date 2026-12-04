@@ -46,6 +46,7 @@ ${lesson.steps?`<h3>Порядок выполнения</h3><ol>${lesson.steps.m
 ${lesson.rubric?`<h3>Критерии качественной работы</h3><ul>${lesson.rubric.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
 <div class="lesson-check"><h3>Контроль знаний</h3><p class="small">Ответь на все вопросы. Для зачёта нужно набрать не менее 80%.</p>${lesson.check.map((q,i)=>`<div class="quiz-question"><strong>${i+1}. ${esc(q[0])}</strong>${q[1].map((choice,j)=>`<label class="lesson-line"><input type="radio" name="lesson-check-${i}" value="${j}"><span>${esc(choice)}</span></label>`).join("")}</div>`).join("")}<button class="gold-btn" id="checkLesson">Проверить ответы</button><div id="lessonCheckResult" class="small" aria-live="polite"></div></div>
 `
+: `
 <p>В этом уроке ты разберёшь тему «${esc(found.m.name)}» и научишься применять её на практике.</p>
 <h3>Что важно понять</h3><ul><li>Определение и смысл ключевых понятий.</li><li>Как тема работает в реальных ситуациях.</li><li>Какие инструменты и подходы используются на практике.</li><li>Какие ошибки чаще всего допускают новички.</li></ul>
 <h3>Практическая работа</h3><p>Найди один реальный пример из жизни или бизнеса. Опиши ситуацию, объясни, как изученная тема проявляется в ней, и предложи собственное решение.</p>
