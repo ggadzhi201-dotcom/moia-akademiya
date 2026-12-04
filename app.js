@@ -37,7 +37,7 @@ let body=lesson? `
 <p>${esc(lesson.intro)}</p>
 ${lesson.goals?`<h3>Результаты обучения</h3><ul>${lesson.goals.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
 ${lesson.terms?`<h3>Ключевые понятия</h3><dl>${lesson.terms.map(t=>`<dt><strong>${esc(t[0])}</strong></dt><dd>${esc(t[1])}</dd>`).join("")}</dl>`:""}
-${lesson.sections.map(section=>`<h3>${esc(section[0])}</h3>${section[1].split(/\\n\\n/).map(p=>`<p>${esc(p)}</p>`).join("")}`).join("")}
+${lesson.sections.map(section=>`<h3>${esc(section[0])}</h3>${section[1].split("\\n\\n").map(p=>`<p>${esc(p)}</p>`).join("")}`).join("")}
 <h3>Разобранный пример</h3><p>${esc(lesson.example)}</p>
 <h3>Дополнительный практический кейс</h3><p>${esc(lesson.caseStudy||"")}</p>
 <h3>Типичные ошибки и их последствия</h3><ul>${lesson.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
