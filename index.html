@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="МОЯ АКАДЕМИЯ — персональная система образования">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<title>МОЯ АКАДЕМИЯ</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand-mark">МА</div>
+  <div><div class="brand-name">МОЯ АКАДЕМИЯ</div><div class="brand-sub">ТВОЯ СИСТЕМА ЗНАНИЙ</div></div>
+  <button class="icon-btn" id="backupBtn" title="Резервная копия">⇧</button>
+</header>
+<main id="view" class="view"></main>
+<nav class="bottom-nav" aria-label="Основная навигация">
+<button data-tab="home" class="nav-item active"><span>⌂</span><small>Главная</small></button>
+<button data-tab="faculties" class="nav-item"><span>▦</span><small>Факультеты</small></button>
+<button data-tab="notes" class="nav-item"><span>▤</span><small>Конспекты</small></button>
+<button data-tab="progress" class="nav-item"><span>◷</span><small>Прогресс</small></button>
+<button data-tab="schedule" class="nav-item"><span>▦</span><small>Расписание</small></button>
+</nav>
+</div>
+<div id="modalRoot"></div>
+<input type="file" id="restoreInput" accept="application/json" hidden>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
