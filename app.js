@@ -35,12 +35,17 @@ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.
 let root=document.getElementById("view"),lesson=LESSON_CONTENT[id];
 let body=lesson? `
 <p>${esc(lesson.intro)}</p>
-${lesson.sections.map(section=>`<h3>${esc(section[0])}</h3><p>${esc(section[1])}</p>`).join("")}
-<h3>Пример из жизни</h3><p>${esc(lesson.example)}</p>
-<h3>Типичные ошибки</h3><ul>${lesson.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+${lesson.goals?`<h3>Результаты обучения</h3><ul>${lesson.goals.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+${lesson.terms?`<h3>Ключевые понятия</h3><dl>${lesson.terms.map(t=>`<dt><strong>${esc(t[0])}</strong></dt><dd>${esc(t[1])}</dd>`).join("")}</dl>`:""}
+${lesson.sections.map(section=>`<h3>${esc(section[0])}</h3>${section[1].split(/\\n\\n/).map(p=>`<p>${esc(p)}</p>`).join("")}`).join("")}
+<h3>Разобранный пример</h3><p>${esc(lesson.example)}</p>
+<h3>Дополнительный практический кейс</h3><p>${esc(lesson.caseStudy||"")}</p>
+<h3>Типичные ошибки и их последствия</h3><ul>${lesson.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
 <h3>Практическое задание</h3><p>${esc(lesson.practice)}</p>
-<div class="lesson-check"><h3>Проверь себя</h3>${lesson.check.map((q,i)=>`<div class="quiz-question"><strong>${i+1}. ${esc(q[0])}</strong>${q[1].map((a,j)=>`<label class="lesson-line"><input type="radio" name="lesson-check-${i}" value="${j}"><span>${esc(a)}</span></label>`).join("")}</div>`).join("")}<button class="gold-btn" id="checkLesson">Проверить ответы</button><div id="lessonCheckResult" class="small" aria-live="polite"></div></div>
-` : `
+${lesson.steps?`<h3>Порядок выполнения</h3><ol>${lesson.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+${lesson.rubric?`<h3>Критерии качественной работы</h3><ul>${lesson.rubric.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+<div class="lesson-check"><h3>Контроль знаний</h3><p class="small">Ответь на все вопросы. Для зачёта нужно набрать не менее 80%.</p>${lesson.check.map((q,i)=>`<div class="quiz-question"><strong>${i+1}. ${esc(q[0])}</strong>${q[1].map((choice,j)=>`<label class="lesson-line"><input type="radio" name="lesson-check-${i}" value="${j}"><span>${esc(choice)}</span></label>`).join("")}</div>`).join("")}<button class="gold-btn" id="checkLesson">Проверить ответы</button><div id="lessonCheckResult" class="small" aria-live="polite"></div></div>
+`
 <p>В этом уроке ты разберёшь тему «${esc(found.m.name)}» и научишься применять её на практике.</p>
 <h3>Что важно понять</h3><ul><li>Определение и смысл ключевых понятий.</li><li>Как тема работает в реальных ситуациях.</li><li>Какие инструменты и подходы используются на практике.</li><li>Какие ошибки чаще всего допускают новички.</li></ul>
 <h3>Практическая работа</h3><p>Найди один реальный пример из жизни или бизнеса. Опиши ситуацию, объясни, как изученная тема проявляется в ней, и предложи собственное решение.</p>
